@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HURRY OS</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">H</div><div><b>HURRY <span>OS</span></b><small>PERSONAL AI WORKSPACE</small></div></div>
+    <div class="top-status"><span class="online-dot"></span><span id="connectionStatus">LOCAL MODE</span></div>
+    <div class="metric"><small>CPU</small><b id="cpu">--</b></div>
+    <div class="metric"><small>MEMORY</small><b id="memory">--</b></div>
+    <div class="metric"><small>AGENTS</small><b id="agentCount">3</b></div>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="icon-btn" id="settingsTop">⚙</button><button class="power-btn" id="quitBtn" title="Close">⏻</button></div>
+  </header>
+  <aside class="sidebar">
+    <div class="profile"><div class="avatar">H</div><div><b>HURRY</b><small>Head Assistant · Online</small></div><span class="status-pill">READY</span></div>
+    <nav id="navigation">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-item" data-page="office"><span>▦</span>Agent Office</button>
+      <button class="nav-item" data-page="agents"><span>◉</span>Agents</button>
+      <button class="nav-item" data-page="tasks"><span>✓</span>Tasks</button>
+      <button class="nav-item" data-page="files"><span>▤</span>Files</button>
+      <button class="nav-item" data-page="communication"><span>▣</span>Communication</button>
+      <button class="nav-item" data-page="connectivity"><span>⌁</span>Connectivity</button>
+      <button class="nav-item" data-page="business"><span>▥</span>Business</button>
+      <button class="nav-item" data-page="plugins"><span>⌘</span>Plugins & MCP</button>
+      <button class="nav-item" data-page="memory"><span>✧</span>Memory</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span>Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-card"><small>HURRY AI ENGINE</small><b>Hybrid assistant</b><span>Local actions · Cloud intelligence</span></div><small class="version">HURRY OS · PRIVATE WORKSPACE</small></div>
+  </aside>
+  <main class="main-area">
+    <div class="page-heading"><div><div class="eyebrow" id="eyebrow">PERSONAL AI WORKSPACE</div><h1 id="pageTitle">Good evening, Praveen</h1><p id="pageSubtitle">Your workspace is ready. What should we work on?</p></div><div class="heading-actions"><button class="btn ghost" id="syncBtn">↻ Sync devices</button><button class="btn primary" id="quickTask">＋ New task</button></div></div>
+    <section id="pageContent"></section>
+  </main>
+  <aside class="right-rail">
+    <div class="rail-head"><div><b>Agent Chat & Activity</b><small>Talk to your HURRY workspace</small></div><span class="online-dot"></span></div>
+    <div class="rail-tabs"><button class="selected" data-rail="chat">Team Chat</button><button data-rail="activity">Activity <i id="activityCount">0</i></button><button data-rail="worker">Worker</button></div>
+    <div id="railContent" class="rail-content"></div>
+    <form id="chatForm" class="chat-composer"><textarea id="chatInput" rows="2" placeholder="Ask HURRY anything..."></textarea><div class="composer-actions"><button type="button" class="icon-btn" id="micBtn" title="Voice input">🎙</button><button type="button" class="icon-btn" id="wakeBtn" title="Toggle HURRY wake phrase">H</button><button type="button" class="icon-btn" id="speakBtn" title="Read replies">◖</button><button class="send-btn" type="submit">➤</button></div></form>
+  </aside>
+</div>
+<dialog id="settingsDialog" class="modal">
+  <form method="dialog"><div class="modal-head"><div><small>WORKSPACE CONFIGURATION</small><h2>Connect HURRY</h2></div><button class="icon-btn">✕</button></div>
+    <label>Backend URL<input id="backendUrl" placeholder="https://your-hurry-server.example"></label>
+    <label>Personal sync token<input id="syncToken" type="password" placeholder="Your private sync token"></label>
+    <label>Display name<input id="displayName" placeholder="Praveen"></label>
+    <p class="hint">Use the same backend URL and personal sync token on Android and Windows to synchronize chat history. Never publish API keys in this desktop app.</p>
+    <div class="modal-actions"><button class="btn primary" id="saveSettings">Save settings</button></div>
+  </form>
+</dialog>
+<dialog id="taskDialog" class="modal"><form method="dialog"><div class="modal-head"><div><small>WORK MANAGEMENT</small><h2>Create a task</h2></div><button class="icon-btn">✕</button></div><label>Task title<input id="taskTitle" required placeholder="What needs to be done?"></label><label>Assign to<select id="taskAgent"><option>HURRY</option><option>Research Agent</option><option>PC Assistant</option></select></label><label>Priority<select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></label><div class="modal-actions"><button class="btn primary" id="createTask">Create task</button></div></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="renderer.js"></script>
+</body></html>
